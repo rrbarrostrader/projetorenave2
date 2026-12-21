@@ -9,6 +9,8 @@ type ImagePlaceholderProps = {
   width?: number;
   height?: number;
   fetchPriority?: "high" | "low" | "auto";
+  fit?: "contain" | "cover";
+  imgPosition?: string;
 };
 
 const ImagePlaceholder = ({
@@ -22,6 +24,8 @@ const ImagePlaceholder = ({
   width,
   height,
   fetchPriority,
+  fit = "contain",
+  imgPosition,
 }: ImagePlaceholderProps) =>
   src ? (
     <picture className="block w-full">
@@ -29,7 +33,8 @@ const ImagePlaceholder = ({
       <img
         src={src}
         alt={label}
-        className={`block object-contain ${className}`}
+        className={`block ${fit === "cover" ? "object-cover" : "object-contain"} ${className}`}
+        style={imgPosition ? { objectPosition: imgPosition } : undefined}
         loading={loading}
         decoding={decoding}
         width={width}

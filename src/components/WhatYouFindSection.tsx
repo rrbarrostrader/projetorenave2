@@ -1,6 +1,6 @@
 import checkMark from "@/assets/check-mark.svg";
 import ImagePlaceholder from "./ImagePlaceholder";
-import contentImage from "@/assets/07_Imagem_Conteudo.webp.asset.json";
+import heroRevenda from "@/assets/hero-revenda";
 
 const items = [
   {
@@ -47,7 +47,7 @@ const WhatYouFindSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
           <div className="w-full">
-            <ImagePlaceholder src={contentImage.url} label="Imagem ilustrativa de um homem segurando o manual RENAVE na Prática" className="w-full aspect-[3/4]" loading="lazy" width={1086} height={1448} />
+            <ImagePlaceholder src={heroRevenda} label="Homem conferindo documentos à mesa em uma revenda de veículos, com carros ao fundo" className="w-full aspect-[3/2] md:aspect-[4/5] rounded-[16px] shadow-[0_4px_20px_hsl(var(--lp-dark)/0.25)]" fit="cover" imgPosition="62% center" loading="lazy" width={660} height={440} />
           </div>
 
           <div className="flex flex-col gap-4 md:gap-5">

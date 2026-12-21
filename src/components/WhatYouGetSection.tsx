@@ -135,7 +135,7 @@ const WhatYouGetSection = () => {
               boxShadow: "0 4px 0 hsl(var(--lp-lime-shadow)), 0 8px 25px hsl(0 0% 0% / 0.3)",
             }}
             onClick={() =>
-              document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })
+              document.getElementById("oferta")?.scrollIntoView({ behavior: "smooth" })
             }
           >
             <span className="text-[16px] md:text-[21px]">

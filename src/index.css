@@ -55,6 +55,13 @@
     --lp-danger: 356 80% 47%;        /* #d81924 */
     --lp-check: 155 76% 30%;         /* #128756 */
     --lp-gold: 38 86% 50%;           /* #eea011 */
+    /* Aliases usados pelas secoes restauradas (WhatYouFind/WhatYouGet) */
+    --lp-light: 42 38% 95%;          /* = --lp-ivory */
+    --lp-green-pale: 205 66% 17%;    /* fundo escuro do card/secao = --lp-navy-deep */
+    --lp-green-deep: 206 61% 22%;    /* titulo sobre fundo claro = --lp-navy */
+    --lp-title-accent: 175 83% 25%;  /* destaque do titulo = --lp-teal */
+    --lp-black: 203 57% 15%;         /* = --lp-ink */
+    --lp-dark: 203 57% 15%;          /* = --lp-ink */
   }
 
   * {

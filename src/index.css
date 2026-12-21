@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 38% 95%;
+    --foreground: 203 57% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 203 57% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 203 57% 15%;
+
+    --primary: 206 61% 22%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 175 83% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 156 32% 94%;
+    --muted-foreground: 201 23% 36%;
+
+    --accent: 79 81% 52%;
+    --accent-foreground: 203 57% 15%;
+
+    --destructive: 356 80% 47%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 155 76% 30%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 164 16% 86%;
+    --input: 164 16% 86%;
+    --ring: 175 83% 25%;
+
+    --radius: 0.75rem;
+
+    /* Paleta unificada RENAVE na Prática */
+    --lp-navy: 206 61% 22%;          /* #163d5b */
+    --lp-navy-deep: 205 66% 17%;     /* #0f3149 */
+    --lp-navy-footer: 206 64% 10%;   /* #091d2b */
+    --lp-ink: 203 57% 15%;           /* #102a3a */
+    --lp-ink-muted: 201 23% 36%;     /* #47606e */
+    --lp-teal: 175 83% 25%;          /* #0b766d */
+    --lp-teal-soft: 156 32% 94%;     /* #eaf3ef */
+    --lp-ivory: 42 38% 95%;          /* #f7f4ed */
+    --lp-white: 0 0% 100%;           /* #ffffff */
+    --lp-border: 164 16% 86%;        /* #d8e2df */
+    --lp-lime: 79 81% 52%;           /* #a8e820 */
+    --lp-lime-shadow: 81 75% 35%;    /* #6c9b16 */
+    --lp-lime-soft: 82 76% 92%;      /* #edfbd6 */
+    --lp-lime-highlight: 70 86% 69%; /* #dff56d */
+    --lp-danger: 356 80% 47%;        /* #d81924 */
+    --lp-check: 155 76% 30%;         /* #128756 */
+    --lp-gold: 38 86% 50%;           /* #eea011 */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Montserrat", Inter, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  main p,
+  main span {
+    overflow-wrap: anywhere;
+  }
+
+  main button,
+  main a {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    main *,
+    main *::before,
+    main *::after,
+    [role="dialog"] *,
+    [role="region"] * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .lp-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 54px;
+    padding: 0.875rem 1.75rem;
+    border-radius: 0.875rem;
+    background-color: hsl(var(--lp-lime));
+    color: hsl(var(--lp-ink));
+    font-family: "Montserrat", Inter, system-ui, sans-serif;
+    font-weight: 900;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 0 hsl(var(--lp-lime-shadow)), 0 12px 24px hsl(var(--lp-navy-deep) / 0.22);
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .lp-cta-btn {
+      min-height: 58px;
+      padding: 1rem 2rem;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .lp-cta-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+    box-shadow: 0 7px 0 hsl(var(--lp-lime-shadow)), 0 16px 30px hsl(var(--lp-navy-deep) / 0.28);
+  }
+
+  .lp-cta-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 hsl(var(--lp-lime-shadow)), 0 6px 14px hsl(var(--lp-navy-deep) / 0.2);
+  }
+
+  .lp-cta-btn:focus-visible {
+    outline: 3px solid hsl(var(--lp-lime-highlight));
+    outline-offset: 3px;
+  }
+
+  .lp-modal-enter {
+    animation: lp-modal-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .lp-nudge-enter {
+    animation: lp-slide-up 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes lp-modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes lp-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

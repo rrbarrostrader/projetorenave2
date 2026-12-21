@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/teste", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/((?!assets/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }
+  ]
+}

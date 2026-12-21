@@ -1,0 +1,5 @@
+- Use the shared ImagePlaceholder component for product-image slots so replacements remain consistently labeled and dimensionally stable across the sales page.
+- ImagePlaceholder renders supplied product assets with object-contain and no placeholder background so original proportions and transparency are preserved.
+- Keep plan bonus eligibility in src/lib/offer.ts and test it so pricing features cannot include bonuses in an ineligible plan.
+- Proxy CDN asset requests to the project preview in local Vite development so relative asset pointers render locally and on hosted pages.
+- Keep carousel pages in one ordered asset list and render their intrinsic proportions; Embla provides looping and drag without duplicating slide entries.

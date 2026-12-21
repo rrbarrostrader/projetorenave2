@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TopBanner from "@/components/TopBanner";
 import HeroSection from "@/components/HeroSection";
 import DemoCarousel from "@/components/DemoCarousel";
@@ -14,9 +14,14 @@ import Footer from "@/components/Footer";
 import UpsellModal from "@/components/UpsellModal";
 import ExitOfferModal from "@/components/ExitOfferModal";
 import ScrollOfferNudge from "@/components/ScrollOfferNudge";
+import { trackViewContent } from "@/lib/tracking";
 
 const Index = () => {
   const [isUpsellOpen, setIsUpsellOpen] = useState(false);
+
+  useEffect(() => {
+    trackViewContent(67.9);
+  }, []);
   const [isExitOfferOpen, setIsExitOfferOpen] = useState(false);
 
   const handleOpenUpsell = useCallback(() => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Clock, X } from "lucide-react";
 import { CHECKOUT_LINKS, OFFER_PRICES, isExternalCheckoutUrl } from "@/lib/offer";
+import { trackInitiateCheckout, withUtmParams } from "@/lib/tracking";
 
 type ExitOfferModalProps = {
   open: boolean;
@@ -121,7 +122,7 @@ const ExitOfferModal = ({ open, blocked, onOpen, onClose }: ExitOfferModalProps)
   const seconds = String(secondsLeft % 60).padStart(2, "0");
   const formattedTime = `${minutes}:${seconds}`;
 
-  const exitUrl = CHECKOUT_LINKS.exitComplete;
+  const exitUrl = withUtmParams(CHECKOUT_LINKS.exitComplete);
   const exitIsExternal = isExternalCheckoutUrl(exitUrl);
 
   return (
@@ -200,7 +201,9 @@ const ExitOfferModal = ({ open, blocked, onOpen, onClose }: ExitOfferModalProps)
             onClick={(event) => {
               if (!exitIsExternal) {
                 event.preventDefault();
+                return;
               }
+              trackInitiateCheckout(37.9);
             }}
             data-checkout-slot="exitComplete"
             data-testid="exit-accept-cta"

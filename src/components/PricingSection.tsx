@@ -11,6 +11,7 @@ import {
   bonusesIncludedByPlan,
   isExternalCheckoutUrl,
 } from "@/lib/offer";
+import { trackInitiateCheckout, withUtmParams } from "@/lib/tracking";
 
 type PricingSectionProps = {
   onSelectBasic: () => void;
@@ -45,7 +46,7 @@ const PricingSection = ({ onSelectBasic }: PricingSectionProps) => {
     (feature) => bonusesIncludedByPlan.complete || !isBonusFeature(feature)
   );
 
-  const completeUrl = CHECKOUT_LINKS.complete;
+  const completeUrl = withUtmParams(CHECKOUT_LINKS.complete);
   const completeIsExternal = isExternalCheckoutUrl(completeUrl);
 
   return (
@@ -242,7 +243,9 @@ const PricingSection = ({ onSelectBasic }: PricingSectionProps) => {
                 onClick={(event) => {
                   if (!completeIsExternal) {
                     event.preventDefault();
+                    return;
                   }
+                  trackInitiateCheckout(67.9);
                 }}
                 data-checkout-slot="complete"
                 data-testid="cta-plano-completo"
